@@ -8,7 +8,7 @@ variable "region" {
 variable "ami_id" {
   description = "id de la AMI"
   type        = string
-  default     = "ami-0c230065b91270bc6"
+  default     = "ami-000d209a4fc9822c4"
 }
 
 variable "tipo_instancia" {
