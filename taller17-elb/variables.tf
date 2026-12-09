@@ -28,3 +28,14 @@ variable "cantidad_instancias" {
   type        = number
   default     = 3
 }
+variable "vpc_id"{
+  description = "id de vpc"
+  type       = string
+  default    = "vpc-06c83734998c3a19a" 
+}
+
+variable "subnets_id"{
+  description = "Ids de subnets"
+  type        = list(string)
+  default     =["subnet-0709065686d378429","subnet-0b9b8e78a7c772c2c","subnet-06edd62fb12e53bba","subnet-014602234dad1380a","subnet-001f0ed92fc26a541","subnet-02abfe04f7670c686"]
+}
