@@ -5,7 +5,7 @@ provider "aws" {
 data "aws_subnets" "subredes" {
   filter {
     name   = "vpc-id"
-    values = ["vpc-06c83734998c3a19a"]
+    values = ["vpc-09b172985cb162803"]
   }
 }
 # ==========================================
@@ -14,7 +14,7 @@ data "aws_subnets" "subredes" {
 resource "aws_security_group" "mi-sg-rds" {
   name        = "mi-security-group-rds"
   description = "Security Group PostgreSQL"
-  vpc_id      = "vpc-06c83734998c3a19a"
+  vpc_id      = "vpc-09b172985cb162803"
   tags = {
     Name = "SG-RDS"
   }
@@ -75,4 +75,8 @@ resource "aws_rds_cluster" "mi-cluster" {
   tags = {
     Name = "Mi-Cluster-PostgreSQL"
   }
+}
+resource "aws_db_cluster_snapshot" "mi-backup" {
+    db_cluster_identifier = aws_rds_cluster.mi-cluster.id
+    db_cluster_snapshot_identifier = "mi-snapshot-22122027"
 }
